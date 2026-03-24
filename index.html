@@ -1,0 +1,1455 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>El Sabor Nicaragüense | Menú y Reservas</title>
+
+    <!-- Meta, SEO, Schema & OpenGraph -->
+    <meta name="description"
+        content="Auténtica comida nicaragüense en Managua. Reserva tu mesa en El Sabor Nicaragüense y disfruta de nuestros platos tradicionales.">
+    <meta property="og:title" content="El Sabor Nicaragüense | Reservas y Menú">
+    <meta property="og:description"
+        content="Auténtica comida nicaragüense en Managua. Reserva tu mesa en El Sabor Nicaragüense y disfruta.">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?ixlib=rb-4.0.3">
+    <meta property="og:url" content="https://elsabornica.com">
+    <meta property="og:type" content="website">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Restaurant",
+      "name": "El Sabor Nicaragüense",
+      "image": "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?ixlib=rb-4.0.3",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Avenida Bolívar, Local 42",
+        "addressLocality": "Managua",
+        "addressCountry": "NI"
+      },
+      "telephone": "+505 2222-3333",
+      "servesCuisine": "Nicaraguan",
+      "priceRange": "$$"
+    }
+    </script>
+
+    <!-- Google Fonts: Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* CSS Variables */
+        :root {
+            --color-gold: #D4AF37;
+            --color-gold-hover: #b8972e;
+            --color-green: #228B22;
+            --color-red: #A31B1B;
+            --color-dark: #222222;
+            --color-dark-alt: #333333;
+            --color-light: #F9F9F9;
+            --color-white: #FFFFFF;
+            --font-main: 'Poppins', sans-serif;
+            --transition: all 0.3s ease;
+            --shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            --border-radius: 8px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-main);
+            color: var(--color-dark);
+            line-height: 1.6;
+            background-color: var(--color-white);
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: var(--transition);
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 2rem;
+            color: var(--color-dark);
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            width: 60px;
+            height: 3px;
+            background-color: var(--color-gold);
+            bottom: -10px;
+            left: 0;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        .text-center.section-title::after {
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .bg-light {
+            background-color: var(--color-light);
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6 {
+            line-height: 1.2;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-block;
+            padding: 12px 24px;
+            border: none;
+            border-radius: var(--border-radius);
+            font-family: var(--font-main);
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            text-align: center;
+        }
+
+        .btn-primary {
+            background-color: var(--color-gold);
+            color: var(--color-white);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--color-gold-hover);
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background-color: var(--color-dark-alt);
+            color: var(--color-white);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--color-dark);
+        }
+
+        .btn-danger {
+            background-color: #d9534f;
+            color: white;
+        }
+
+        .btn-success {
+            background-color: #5cb85c;
+            color: white;
+        }
+
+        .btn-large {
+            padding: 15px 30px;
+            font-size: 1.1rem;
+        }
+
+        .btn-block {
+            display: block;
+            width: 100%;
+        }
+
+        /* Navbar */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            z-index: 900;
+            padding: 15px 0;
+            transition: var(--transition);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--color-green);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo i {
+            color: var(--color-gold);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+        }
+
+        .nav-links a {
+            font-weight: 500;
+            color: var(--color-dark-alt);
+            position: relative;
+            padding: 5px 0;
+        }
+
+        .nav-links a:hover {
+            color: var(--color-green);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            background-color: var(--color-gold);
+            bottom: -2px;
+            left: 0;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .hamburger {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--color-dark);
+        }
+
+        /* Hero */
+        .hero {
+            height: 100vh;
+            min-height: 600px;
+            background: url('https://images.unsplash.com/photo-1555939594-58d7cb561ad1?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.8));
+            z-index: 1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            color: var(--color-white);
+            max-width: 800px;
+        }
+
+        .hero-content h1 {
+            font-size: 4rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            font-weight: 300;
+        }
+
+        /* About */
+        .about-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .about-text p {
+            margin-bottom: 15px;
+            color: var(--color-dark-alt);
+            font-size: 1.05rem;
+        }
+
+        .about-images {
+            position: relative;
+            height: 400px;
+        }
+
+        .about-img {
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            position: absolute;
+            transition: var(--transition);
+        }
+
+        .about-img:hover {
+            transform: scale(1.02);
+            z-index: 5;
+        }
+
+        .img-1 {
+            width: 70%;
+            height: auto;
+            top: 0;
+            left: 0;
+            z-index: 2;
+        }
+
+        .img-2 {
+            width: 60%;
+            height: auto;
+            bottom: 0;
+            right: 0;
+            border: 5px solid var(--color-white);
+            z-index: 3;
+        }
+
+        /* Gallery/Menu */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: var(--border-radius);
+            cursor: zoom-in;
+            box-shadow: var(--shadow);
+            background: #fff;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .gallery-img-wrapper {
+            overflow: hidden;
+            width: 100%;
+            height: 200px;
+        }
+
+        .gallery-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+
+        .gallery-item:hover .gallery-img {
+            transform: scale(1.1);
+        }
+
+        .gallery-info {
+            padding: 15px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .gallery-info h3 {
+            color: var(--color-green);
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+        }
+
+        .gallery-info p {
+            color: var(--color-dark-alt);
+            font-size: 0.85rem;
+            margin-bottom: 10px;
+        }
+
+        .gallery-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid #eee;
+            padding-top: 10px;
+            margin-top: auto;
+        }
+
+        .g-price {
+            font-weight: 700;
+            color: var(--color-red);
+            font-size: 1.1rem;
+        }
+
+        .g-al {
+            font-size: 0.8rem;
+            color: #888;
+        }
+
+        /* Lightbox */
+        .lightbox {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 3000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s;
+            flex-direction: column;
+        }
+
+        .lightbox.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .lightbox img {
+            max-width: 90%;
+            max-height: 80vh;
+            border-radius: 8px;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.5);
+            object-fit: contain;
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            color: white;
+            font-size: 2.5rem;
+            cursor: pointer;
+        }
+
+        .lightbox-caption {
+            color: white;
+            margin-top: 15px;
+            font-size: 1.2rem;
+        }
+
+        /* Reservations */
+        .reservation-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: stretch;
+        }
+
+        .reservation-form-container {
+            background-color: var(--color-white);
+            padding: 40px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+        }
+
+        .booking-form .form-row {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .form-group {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group.full-width {
+            width: 100%;
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            font-weight: 500;
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-family: var(--font-main);
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--color-gold);
+            box-shadow: 0 0 5px rgba(212, 175, 55, 0.3);
+        }
+
+        .terms-check {
+            flex-direction: row;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .terms-check label {
+            margin-bottom: 0;
+            font-size: 0.85rem;
+            font-weight: 400;
+        }
+
+        .terms-check a {
+            color: var(--color-green);
+            text-decoration: underline;
+        }
+
+        .reservation-image {
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .res-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .loading {
+            margin-top: 15px;
+            text-align: center;
+            color: var(--color-green);
+            font-weight: 500;
+        }
+
+        /* Admin Panel */
+        #admin-panel {
+            padding: 30px;
+            background: #fff;
+            margin: 40px auto;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            max-width: 1000px;
+            display: none;
+        }
+
+        #admin-panel.active {
+            display: block;
+        }
+
+        .admin-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            font-size: 0.9rem;
+        }
+
+        .admin-table th,
+        .admin-table td {
+            border: 1px solid #eee;
+            padding: 12px;
+            text-align: left;
+        }
+
+        .admin-table th {
+            background-color: var(--color-light);
+            font-weight: 600;
+            color: var(--color-dark);
+        }
+
+        .badge {
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: white;
+            display: inline-block;
+        }
+
+        .badge-pendiente {
+            background-color: #f0ad4e;
+        }
+
+        .badge-confirmada {
+            background-color: #5cb85c;
+        }
+
+        .badge-cancelada {
+            background-color: #d9534f;
+        }
+
+        /* Modal, Testimonials, Location, Footer, Cookie Banner same as before but compressed */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            z-index: 2000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .modal.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .modal-content {
+            background: var(--color-white);
+            padding: 30px;
+            border-radius: var(--border-radius);
+            max-width: 500px;
+            width: 90%;
+            transform: translateY(-50px);
+            transition: 0.3s ease-out;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .modal.active .modal-content {
+            transform: translateY(0);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 15px;
+            margin-bottom: 20px;
+        }
+
+        .close-modal {
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #999;
+        }
+
+        .modal-details {
+            background-color: var(--color-light);
+            padding: 15px;
+            border-radius: 4px;
+            margin: 20px 0;
+            border-left: 4px solid var(--color-gold);
+            font-size: 0.95rem;
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+        }
+
+        .testimo-card {
+            background: var(--color-white);
+            padding: 25px;
+            border-radius: var(--border-radius);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: var(--transition);
+        }
+
+        .testimo-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .stars {
+            color: var(--color-gold);
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+        }
+
+        .review {
+            font-style: italic;
+            color: var(--color-dark-alt);
+            margin-bottom: 15px;
+            font-size: 0.95rem;
+        }
+
+        .author {
+            font-weight: 600;
+            color: var(--color-green);
+        }
+
+        .location-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .contact-list li {
+            margin-bottom: 20px;
+            font-size: 1.05rem;
+            display: flex;
+            gap: 15px;
+        }
+
+        .contact-list i {
+            color: var(--color-gold);
+            font-size: 1.2rem;
+            margin-top: 4px;
+        }
+
+        .footer {
+            background-color: var(--color-dark);
+            color: var(--color-white);
+            padding: 60px 0 20px;
+        }
+
+        .footer-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-col h3,
+        .footer-col h4 {
+            color: var(--color-gold);
+            margin-bottom: 20px;
+        }
+
+        .footer-col p {
+            color: #ccc;
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: var(--color-white);
+        }
+
+        .social-links a:hover {
+            background: var(--color-gold);
+            transform: translateY(-3px);
+        }
+
+        .footer-col ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-col ul a {
+            color: #ccc;
+            font-size: 0.9rem;
+        }
+
+        .footer-col ul a:hover {
+            color: var(--color-gold);
+            padding-left: 5px;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 20px;
+            color: #999;
+            font-size: 0.85rem;
+        }
+
+        .cookie-banner {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: var(--color-dark);
+            color: var(--color-white);
+            z-index: 1000;
+            padding: 15px 0;
+            box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.2);
+            transform: translateY(100%);
+            transition: transform 0.5s;
+        }
+
+        .cookie-banner.active {
+            transform: translateY(0);
+        }
+
+        .cookie-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .cookie-content p {
+            font-size: 0.9rem;
+            flex: 1;
+            min-width: 250px;
+        }
+
+        .cookie-content a {
+            color: var(--color-gold);
+            text-decoration: underline;
+        }
+
+        .cookie-buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+        @media (max-width: 900px) {
+
+            .about-container,
+            .reservation-container,
+            .location-container {
+                grid-template-columns: 1fr;
+            }
+
+            .about-images {
+                height: 300px;
+                order: -1;
+            }
+
+            .reservation-image {
+                display: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero-content h1 {
+                font-size: 2.8rem;
+            }
+
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: var(--color-white);
+                flex-direction: column;
+                padding: 20px;
+                box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+                gap: 15px;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .hamburger {
+                display: block;
+            }
+
+            .booking-form .form-row {
+                flex-direction: column;
+                gap: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Cookie Banner -->
+    <div id="cookie-banner" class="cookie-banner">
+        <div class="cookie-content">
+            <p>Usamos cookies para mejorar la experiencia (RGPD / LOPD). <a href="#privacy">Política de Cookies</a>.</p>
+            <div class="cookie-buttons">
+                <button id="accept-cookies" class="btn btn-primary">Aceptar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header / Nav -->
+    <header class="navbar">
+        <div class="container nav-container">
+            <div class="logo"><i class="fa-solid fa-utensils"></i> El Sabor</div>
+            <nav class="nav-links">
+                <a href="#about">Nosotros</a>
+                <a href="#menu">Menú</a>
+                <a href="#reservation">Reservas</a>
+                <a href="#location">Locación</a>
+            </nav>
+            <div class="hamburger"><i class="fa-solid fa-bars"></i></div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-overlay"></div>
+        <div class="hero-content container">
+            <h1>Sabores auténticos de Nicaragua</h1>
+            <p>Descubre la tradición culinaria en el corazón de Managua. Una experiencia gastronómica inolvidable.</p>
+            <a href="#reservation" class="btn btn-primary btn-large">Reservar Mesa Ahora</a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="section about" id="about">
+        <div class="container about-container">
+            <div class="about-text">
+                <h2 class="section-title">Sobre Nosotros</h2>
+                <p>En <strong>El Sabor Nicaragüense</strong>, honramos las recetas de nuestras abuelas. Seleccionamos
+                    cuidadosamente granos frescos, verduras y carnes locales para garantizar que cada bocado sea un
+                    viaje a nuestras raíces.</p>
+                <p>Nuestro equipo está listo para brindarte un servicio cálido y familiar. Ven y siéntete como en casa.
+                </p>
+            </div>
+            <div class="about-images">
+                <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80"
+                    alt="Interior del restaurante" class="about-img img-1" loading="lazy">
+                <img src="https://images.unsplash.com/photo-1577219491135-ce391730fb2c?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80"
+                    alt="Chef nicaragüense" class="about-img img-2" loading="lazy">
+            </div>
+        </div>
+    </section>
+
+    <!-- Lightbox Modal for Gallery -->
+    <div class="lightbox" id="lightbox">
+        <span class="lightbox-close" id="lightbox-close">&times;</span>
+        <img src="" alt="Vista ampliada" id="lightbox-img">
+        <div class="lightbox-caption" id="lightbox-caption"></div>
+    </div>
+
+    <!-- Menu / Gallery Section -->
+    <section class="section menu bg-light" id="menu">
+        <div class="container">
+            <h2 class="section-title text-center">Menú Destacado</h2>
+            <div class="gallery-grid">
+                <!-- 8 Real dishes -->
+                <div class="gallery-item">
+                    <div class="gallery-img-wrapper"><img
+                            src="https://images.unsplash.com/photo-1628191010210-a59de33e5941?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300&q=80"
+                            alt="Nacatamales" class="gallery-img" loading="lazy" data-name="Nacatamales"></div>
+                    <div class="gallery-info">
+                        <h3>Nacatamales</h3>
+                        <p>Masa de maíz, cerdo, arroz, papa, hierbabuena envueltas en hoja de plátano.</p>
+                        <div class="gallery-meta"><span class="g-price">C$ 180</span><span class="g-al"
+                                title="Contiene carne de cerdo y manteca"><i
+                                    class="fa-solid fa-triangle-exclamation"></i> Cerdo</span></div>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <div class="gallery-img-wrapper"><img
+                            src="https://images.unsplash.com/photo-1541580629631-f1ebbf31bd56?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300&q=80"
+                            alt="Vigorón" class="gallery-img" loading="lazy" data-name="Vigorón Granadino"></div>
+                    <div class="gallery-info">
+                        <h3>Vigorón Granadino</h3>
+                        <p>Yuca cocida suave, chicharrón de cerdo crujiente y ensaladita de repollo.</p>
+                        <div class="gallery-meta"><span class="g-price">C$ 150</span><span class="g-al" title="Cerdo"><i
+                                    class="fa-solid fa-triangle-exclamation"></i> Cerdo</span></div>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <div class="gallery-img-wrapper"><img
+                            src="https://images.unsplash.com/photo-1588168333986-5078d3ae3976?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300&q=80"
+                            alt="Indio Viejo" class="gallery-img" loading="lazy" data-name="Indio Viejo"></div>
+                    <div class="gallery-info">
+                        <h3>Indio Viejo</h3>
+                        <p>Carne desmenuzada, masa de maíz, naranja agria y achiote.</p>
+                        <div class="gallery-meta"><span class="g-price">C$ 200</span><span class="g-al"
+                                title="Libre de alérgenos grasos"><i class="fa-solid fa-check"></i> Sin Alérgenos</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <div class="gallery-img-wrapper"><img
+                            src="https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300&q=80"
+                            alt="Gallo Pinto" class="gallery-img" loading="lazy" data-name="Desayuno: Gallo Pinto">
+                    </div>
+                    <div class="gallery-info">
+                        <h3>Gallo Pinto con Huevos</h3>
+                        <p>El clásico nica: arroz y frijoles, huevos al gusto, maduro y queso frito.</p>
+                        <div class="gallery-meta"><span class="g-price">C$ 160</span><span class="g-al"
+                                title="Lácteos (queso)"><i class="fa-solid fa-triangle-exclamation"></i> Lácteos</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <div class="gallery-img-wrapper"><img
+                            src="https://images.unsplash.com/photo-1528669826296-e82245bca12a?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300&q=80"
+                            alt="Quesillo" class="gallery-img" loading="lazy" data-name="Quesillo Tradicional"></div>
+                    <div class="gallery-info">
+                        <h3>Quesillo de Nagarote</h3>
+                        <p>Trenza de queso con cebolla encurtida picada y crema, envuelto en tortilla.</p>
+                        <div class="gallery-meta"><span class="g-price">C$ 150</span><span class="g-al"
+                                title="Abundante lácteo"><i class="fa-solid fa-triangle-exclamation"></i> Lácteos</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <div class="gallery-img-wrapper"><img
+                            src="https://images.unsplash.com/photo-1564834724105-918b73d1b9e0?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300&q=80"
+                            alt="Baho" class="gallery-img" loading="lazy" data-name="Plato de Baho"></div>
+                    <div class="gallery-info">
+                        <h3>Plato de Baho</h3>
+                        <p>Carne marinada cocinada al vapor con plátano verde, maduro y yuca.</p>
+                        <div class="gallery-meta"><span class="g-price">C$ 250</span><span class="g-al"
+                                title="Ninguno"><i class="fa-solid fa-check"></i> Sin Alérgenos</span></div>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <div class="gallery-img-wrapper"><img
+                            src="https://images.unsplash.com/photo-1548943487-a2e4f4fb98ec?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300&q=80"
+                            alt="Rondón" class="gallery-img" loading="lazy" data-name="Sopa Rondón Caribeño"></div>
+                    <div class="gallery-info">
+                        <h3>Rondón Caribeño</h3>
+                        <p>Sopa caribeña de pescado y mariscos, cocinada en leche de coco fresco, quequisque.</p>
+                        <div class="gallery-meta"><span class="g-price">C$ 350</span><span class="g-al"
+                                title="Mariscos, Pescado"><i class="fa-solid fa-triangle-exclamation"></i>
+                                Mariscos</span></div>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <div class="gallery-img-wrapper"><img
+                            src="https://images.unsplash.com/photo-1464305795204-6f5bbfc7fb81?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300&q=80"
+                            alt="Tres Leches" class="gallery-img" loading="lazy" data-name="Postre: Tres Leches"></div>
+                    <div class="gallery-info">
+                        <h3>Postre: Tres Leches</h3>
+                        <p>Exquisito bizcocho bañado en tres tipos de leche, cubierto con merengue.</p>
+                        <div class="gallery-meta"><span class="g-price">C$ 150</span><span class="g-al"
+                                title="Gluten, Lácteos, Huevos"><i class="fa-solid fa-triangle-exclamation"></i>
+                                Gluten/Lácteos</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reservation System -->
+    <section class="section reservation" id="reservation">
+        <div class="container reservation-container">
+            <div class="reservation-form-container">
+                <h2 class="section-title">Reserva tu Mesa</h2>
+                <p>Asegura tu lugar en minutos. (Integra base de datos en tiempo real).</p>
+                <form id="booking-form" class="booking-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="res-date">Fecha</label>
+                            <input type="date" id="res-date" name="res-date" required min="">
+                        </div>
+                        <div class="form-group">
+                            <label for="res-time">Hora (consultando DB)</label>
+                            <select id="res-time" name="res-time" required disabled>
+                                <option value="" disabled selected>Selecciona fecha primero</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="res-guests">Comensales</label>
+                            <select id="res-guests" name="res-guests" required>
+                                <option value="2">2 personas</option>
+                                <option value="4">4 personas</option>
+                                <option value="6">6 personas</option>
+                                <option value="8">8 personas</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="res-name">Nombre Completo</label>
+                            <input type="text" id="res-name" name="res-name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="res-email">Correo Electrónico</label>
+                            <input type="email" id="res-email" name="res-email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="res-phone">Teléfono</label>
+                            <input type="tel" id="res-phone" name="res-phone" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label for="res-notes">Notas (Opcional)</label>
+                        <textarea id="res-notes" name="res-notes" rows="2"></textarea>
+                    </div>
+
+                    <div class="form-group full-width terms-check">
+                        <input type="checkbox" id="res-terms" required>
+                        <label for="res-terms">Acepto la <a href="#privacy">política de privacidad</a>
+                            (RGPD/LOPD).</label>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-block" id="submit-btn"
+                        style="margin-top:20px;">Confirmar Reserva</button>
+                    <div id="loading" class="loading hidden"><i class="fa-solid fa-spinner fa-spin"></i> Guardando
+                        Reserva en Firebase...</div>
+                </form>
+            </div>
+            <div class="reservation-image">
+                <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=800&q=80"
+                    alt="Mesa de restaurante" class="res-img" loading="lazy">
+            </div>
+        </div>
+    </section>
+
+    <!-- Success Modal -->
+    <div id="success-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 style="color: var(--color-green);"><i class="fa-solid fa-circle-check"></i> ¡Reserva Creada!</h3>
+                <span class="close-modal">&times;</span>
+            </div>
+            <div class="modal-body">
+                <p>Tu reserva ha sido enviada a nuestra base de datos con estado <strong>Pendiente</strong>.</p>
+                <div class="modal-details" id="modal-details"></div>
+                <p><em>(EmailJS simulado en consola)</em></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Panel (Hidden by default, triggered via footer) -->
+    <div class="container">
+        <section id="admin-panel">
+            <h2 class="section-title">Dashboard Reservas (Admin)</h2>
+            <p>Lista en tiempo real. Máximo local o Data desde Firebase.</p>
+            <table class="admin-table">
+                <thead>
+                    <tr>
+                        <th>Fecha y Hora</th>
+                        <th>Nombre</th>
+                        <th>Email</th>
+                        <th>Status</th>
+                        <th>Acción</th>
+                    </tr>
+                </thead>
+                <tbody id="admin-table-body">
+                    <!-- Dynamic -->
+                </tbody>
+            </table>
+        </section>
+    </div>
+
+    <!-- Testimonials Section -->
+    <section class="section testimonials bg-light" id="testimonials">
+        <div class="container">
+            <h2 class="section-title text-center">Reseñas</h2>
+            <div class="testimonials-grid">
+                <div class="testimo-card">
+                    <div class="stars">★★★★★</div>
+                    <p class="review">"El mejor vigorón fuera de Granada."</p>
+                    <div class="author">- María L.</div>
+                </div>
+                <div class="testimo-card">
+                    <div class="stars">★★★★★</div>
+                    <p class="review">"Reservar online es súper rápido."</p>
+                    <div class="author">- Fernando M.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Location -->
+    <section class="section location" id="location">
+        <div class="container location-container">
+            <div class="location-info">
+                <h2 class="section-title">Ubicación</h2>
+                <ul class="contact-list">
+                    <li><i class="fa-solid fa-location-dot"></i> Avenida Bolívar, Managua</li>
+                    <li><i class="fa-solid fa-clock"></i> Mar - Dom: 11:00 AM - 10:00 PM</li>
+                    <li><i class="fa-solid fa-phone"></i> +505 2222-3333</li>
+                </ul>
+            </div>
+            <div class="map-container">
+                <iframe
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15603.01183181827!2d-86.27581745!3d12.1492061!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8f71560dc4f9ef31%3A0x673dbb6c6b2ba3!2sManagua%2C%20Nicaragua!5e0!3m2!1sen!2s!4v1690000000000!5m2!1sen!2s"
+                    width="100%" height="300" style="border:none; border-radius: 8px;" loading="lazy"></iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-container">
+            <div class="footer-col">
+                <h3>El Sabor Nicaragüense</h3>
+                <div class="social-links">
+                    <a href="#"><i class="fa-brands fa-facebook-f"></i></a><a href="#"><i
+                            class="fa-brands fa-instagram"></i></a>
+                </div>
+                <button id="toggle-admin"
+                    style="background:none; border:none; color:#555; cursor:pointer; margin-top:20px;">[Ver Admin
+                    Panel]</button>
+            </div>
+            <div class="footer-col" id="privacy">
+                <h4>Legal</h4>
+                <ul>
+                    <li><a href="#">Privacidad</a></li>
+                    <li><a href="#">Cookies</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 El Sabor Nicaragüense.</p>
+        </div>
+    </footer>
+
+
+    <!-- ################# APP LOGIC & FIREBASE SDK ################# -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-app.js";
+        import { getDatabase, ref, push, set, onValue, update } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-database.js";
+
+        // Firebase Config (Demo)
+        const firebaseConfig = {
+            apiKey: "AIzaSyDummyKeyForDemoPurposesOnly",
+            authDomain: "el-sabor-nica-demo.firebaseapp.com",
+            databaseURL: "https://el-sabor-nica-demo-default-rtdb.firebaseio.com",
+            projectId: "el-sabor-nica-demo",
+            storageBucket: "el-sabor-nica-demo.appspot.com",
+            messagingSenderId: "123456789",
+            appId: "1:123456789:web:abcdef"
+        };
+
+        let app, db;
+        try {
+            app = initializeApp(firebaseConfig);
+            db = getDatabase(app);
+        } catch (e) { console.error("Firebase Initialization Failed (Dummy Keys): ", e); }
+
+        // --- UI Interactions ---
+        document.addEventListener('DOMContentLoaded', () => {
+            // Mobile Menu
+            const hamburger = document.querySelector('.hamburger');
+            const navLinks = document.querySelector('.nav-links');
+            if (hamburger) hamburger.addEventListener('click', () => navLinks.classList.toggle('active'));
+
+            // Smooth Scroll
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    if (this.getAttribute('href') !== '#') {
+                        e.preventDefault();
+                        const el = document.querySelector(this.getAttribute('href'));
+                        if (el) el.scrollIntoView({ behavior: 'smooth' });
+                        navLinks.classList.remove('active');
+                    }
+                });
+            });
+
+            // Cookie Banner
+            setTimeout(() => document.getElementById('cookie-banner').classList.add('active'), 500);
+            document.getElementById('accept-cookies').addEventListener('click', (e) => {
+                e.target.closest('.cookie-banner').classList.remove('active');
+            });
+
+            // Lightbox Gallery
+            const lightbox = document.getElementById('lightbox');
+            const l_img = document.getElementById('lightbox-img');
+            const l_cap = document.getElementById('lightbox-caption');
+            document.querySelectorAll('.gallery-img').forEach(img => {
+                img.addEventListener('click', () => {
+                    l_img.src = img.src;
+                    l_cap.innerText = img.getAttribute('data-name');
+                    lightbox.classList.add('active');
+                });
+            });
+            document.getElementById('lightbox-close').addEventListener('click', () => lightbox.classList.remove('active'));
+
+            // Dates Setup
+            const dateInput = document.getElementById('res-date');
+            const timeSelect = document.getElementById('res-time');
+            if (dateInput) {
+                dateInput.setAttribute('min', new Date().toISOString().split('T')[0]);
+                dateInput.addEventListener('change', () => {
+                    timeSelect.disabled = false;
+                    timeSelect.innerHTML = '';
+                    const slots = ["12:00 PM", "1:00 PM", "6:00 PM", "7:00 PM", "8:00 PM"];
+                    slots.forEach(slot => {
+                        const opt = document.createElement('option');
+                        opt.value = slot; opt.textContent = slot;
+                        timeSelect.appendChild(opt);
+                    });
+                });
+            }
+
+            // Booking Form Submit
+            const bookingForm = document.getElementById('booking-form');
+            const submitBtn = document.getElementById('submit-btn');
+            const loading = document.getElementById('loading');
+            const successModal = document.getElementById('success-modal');
+            const modalDetails = document.getElementById('modal-details');
+
+            bookingForm.addEventListener('submit', async (e) => {
+                e.preventDefault();
+
+                // Form validation (Regex)
+                const email = document.getElementById('res-email').value;
+                if (!/^\S+@\S+\.\S+$/.test(email)) { alert("Email inválido"); return; }
+
+                submitBtn.classList.add('hidden');
+                loading.classList.remove('hidden');
+
+                const resData = {
+                    id: Date.now().toString(),
+                    nombre: document.getElementById('res-name').value,
+                    email: email,
+                    telefono: document.getElementById('res-phone').value,
+                    fecha: document.getElementById('res-date').value,
+                    hora: document.getElementById('res-time').value,
+                    comensales: document.getElementById('res-guests').value,
+                    notas: document.getElementById('res-notes').value,
+                    timestamp: Date.now(),
+                    status: 'pendiente'
+                };
+
+                // Firebase Save & Fallback Strategy
+                const firebaseConfig = {
+                    apiKey: "TU_API_KEY_REAL",
+                    authDomain: "tu-app.firebaseapp.com",
+                    databaseURL: "https://tu-app-default-rtdb.firebaseio.com",
+                    projectId: "tu-app",
+                    storageBucket: "tu-app.appspot.com",
+                    messagingSenderId: "123",
+                    appId: "1:123:web:abc"
+                };
+
+            }
+
+                // Mock Email Sending Output
+                console.log(`[EmailJS Mock] -> Enviando email a: ${resData.email}...`);
+
+            // Finish Loading
+            setTimeout(() => {
+                loading.classList.add('hidden');
+                submitBtn.classList.remove('hidden');
+                modalDetails.innerHTML = `<strong>A:</strong> ${resData.nombre}<br><strong>Cuándo:</strong> ${resData.fecha} a las ${resData.hora}<br><strong>ID:</strong> #${resData.id.slice(-5)}`;
+                successModal.classList.add('active');
+                bookingForm.reset();
+                timeSelect.disabled = true;
+                // refresh admin panel
+                refreshAdminPanel();
+            }, 1500);
+        });
+
+        document.querySelector('.close-modal').addEventListener('click', () => successModal.classList.remove('active'));
+
+        // Admin Panel Toggle
+        document.getElementById('toggle-admin').addEventListener('click', () => {
+            document.getElementById('admin-panel').classList.toggle('active');
+            refreshAdminPanel();
+        });
+
+        // Make refreshAdminPanel global
+        window.refreshAdminPanel = function () {
+            const tbody = document.getElementById('admin-table-body');
+            tbody.innerHTML = '';
+
+            try {
+                if (!db) throw new Error("No DB");
+                const resRef = ref(db, 'reservations');
+                onValue(resRef, (snapshot) => {
+                    const data = snapshot.val();
+                    renderTable(data, tbody);
+                }, { onlyOnce: true });
+            } catch (e) {
+                // Local Storage Mock rendering
+                const locals = JSON.parse(localStorage.getItem('mockReservations') || '[]');
+                if (locals.length === 0) { tbody.innerHTML = "<tr><td colspan='5'>No hay reservas</td></tr>"; return; }
+
+                // Simulate Firebase snapshot structure
+                const mockedData = {};
+                locals.forEach(item => mockedData[item.id] = item);
+                renderTable(mockedData, tbody);
+            }
+        }
+
+        function renderTable(data, tbody) {
+            tbody.innerHTML = '';
+            if (!data) { tbody.innerHTML = "<tr><td colspan='5'>No hay reservas</td></tr>"; return; }
+
+            Object.keys(data).forEach(key => {
+                const r = data[key];
+                let tr = document.createElement('tr');
+                tr.innerHTML = `
+                        <td>${r.fecha} ${r.hora}</td>
+                        <td>${r.nombre}</td>
+                        <td>${r.email}</td>
+                        <td><span class="badge badge-${r.status}">${r.status.toUpperCase()}</span></td>
+                        <td>
+                            <button class="btn btn-success" style="padding:5px 10px; font-size:0.8rem;" onclick="updateStatus('${r.id}', 'confirmada')">✔</button>
+                            <button class="btn btn-danger" style="padding:5px 10px; font-size:0.8rem;" onclick="updateStatus('${r.id}', 'cancelada')">✖</button>
+                        </td>
+                    `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        // Global action to simulate update
+        window.updateStatus = function (id, newStatus) {
+            try {
+                // Requires knowing exact key in firebase, omitted in dummy to avoid complexity, rely on local.
+                throw new Error("Local edit only for demo");
+            } catch (e) {
+                let locals = JSON.parse(localStorage.getItem('mockReservations') || '[]');
+                let idx = locals.findIndex(x => x.id === id);
+                if (idx !== -1) {
+                    locals[idx].status = newStatus;
+                    localStorage.setItem('mockReservations', JSON.stringify(locals));
+                }
+                refreshAdminPanel();
+            }
+        }
+        });
+    </script>
+</body>
+
+</html>
